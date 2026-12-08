@@ -1,0 +1,1 @@
+const events=require('../events/parcelEvents');events.on('parcel-booked',async data=>{try{console.log('[NOTIFY] start',new Date().toISOString(),data.trackingId);await new Promise(r=>setTimeout(r,2000));console.log('[NOTIFY] done',new Date().toISOString(),data.trackingId);}catch(e){console.error('[NOTIFY] error',e.message);}});

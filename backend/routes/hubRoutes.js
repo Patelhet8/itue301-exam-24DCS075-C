@@ -1,0 +1,3 @@
+const r=require('express').Router(),Hub=require('../models/Hub'),Cache=require('node-cache'),auth=require('../middleware/authGuard'),authorize=require('../middleware/authorize');const {wrap,fail}=require('./util');const cache=new Cache({stdTTL:60});const key='hubs:all';
+r.get('/',wrap(async(req,res)=>{let data=cache.get(key);if(data!==undefined){res.set('X-Cache','HIT');return res.json(data);}data=await Hub.find().lean();cache.set(key,data);res.set('X-Cache','MISS').json(data);}));
+r.patch('/:id',auth,authorize('agent'),wrap(async(req,res)=>{const h=await Hub.findById(req.params.id);if(!h)return fail(res,404,'Hub not found');h.isOperational=!h.isOperational;await h.save();cache.del(key);res.json(h);}));module.exports=r;

@@ -1,0 +1,1 @@
+const jwt=require('jsonwebtoken');module.exports=(req,res,next)=>{try{const h=req.headers.authorization;if(!h?.startsWith('Bearer '))throw Error();const {id,role}=jwt.verify(h.slice(7),process.env.JWT_SECRET);req.user={id,role};next();}catch{res.status(401).json({success:false,message:'Invalid or missing token'});}};
